@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-21T20:16:29.368Z",
+  "policy": "82b0be62eeab59bee12188379898b2972bd423931ee00b2c61858445a27f91d8",
+  "inputs": {
+    "AGENTS.md": "d2305f7432a0ee5cf40e9d733fac95bee0642bdbfadbc8cf0c70c0ecc446a3bc",
+    "docs/BACKLOG-RULES.md": "1ee483d8aff0ea0495fab936bb34137744e3822d77e9bf161cd12ccafb2c13c9",
+    "docs/agents/architecture-review.md": "407c656d8310f27247062c98f64672690d0617b71c9f541dca93e9deb342fb2e",
+    "docs/agents/areas.md": "97fc35875a3ab6a6117d458f69faab8519ffffb8fa2b9a1ef027f28a9f358e81",
+    "docs/agents/audit-outputs.md": "6d4e5c948b098400b2543fc13110727a673313eba63e322d81896719941a52c4",
+    "docs/agents/audit.md": "10bbfa21c8b04974a7e44db8204486199dc86b685965e75527995a9d169d2938",
+    "docs/agents/behaviour-checks.md": "4a63f6ad782244c9d0aa52274b3de06b070e56a1ca0f8bd7d5139f3963cb9f61",
+    "docs/agents/change-impact.md": "0dc7f1b5fcb10a55b68d668c49f9e5eccf1a4fdc0657e8f4155351ca818a172b",
+    "docs/agents/coverage-guide.md": "b60324a4eff350b965bf281204f885aaab46da9f6abfd36c22c438a971ec1a53",
+    "docs/agents/maintenance.md": "cd7bac77f8838e1c42b7d9c5349913684a307adf32018ff20d2c522df42d0ff0",
+    "docs/agents/mcp.md": "a1e544c7fce298652c4ea43f94d5dbb9e00304121b18ff27e5a1c8a112e1054d",
+    "docs/agents/parallel-work-landing.md": "5458860852d07df36e45d1bfeb780db0f31b6c4b5af64e730954bd938287ca0e",
+    "docs/agents/parallel-work-plans.md": "93b121909188a548bb4be6ac3cefac0d9611026e8328d453df77805477c4d6e9",
+    "docs/agents/parallel-work-queues.md": "bf89ee9326f813734bba5b8a9d8e4016a26554907a6f47619f378e31987e8ada",
+    "docs/agents/parallel-work-tasks.md": "bae1dd34b192796b7d4d92707284ca65f0443fb0ecc43546c20076e9292af832",
+    "docs/agents/parallel-work.md": "c09e40d9f794eac1589d811f9cbc544e3e0d1aa37f08b51a49250f746645e832",
+    "docs/agents/procedures.md": "000b125f208311dde7c97b1f64f56b1cecf407ce14d76626b9f9e14159e298e7",
+    "docs/agents/prompt-caching.md": "e70ffc9de85a372675efda1e659858c01ee5e33bc14d88d93fabf08061d72401",
+    "docs/agents/rule-review.md": "5c5d0625c4ad9c2ba50c3ba79caed62190fed75323e4e7bf2cccb8ab2edb2f07",
+    "docs/agents/skills-discovery.md": "9014303354076aa391c9e55c21c647f50d04a037b4ab979b9a2069f8b93f7e6b",
+    "docs/agents/skills.md": "123e63e736ff08942d4c2f8dba15ff3c51ff0b9e9400b7d67e1e6070c20de514",
+    "docs/agents/solution-profile.md": "1ae22d9b7e0eedd3560e199a3107a0aff6c2c5852bb6bc0deacbba7552c773ae",
+    "docs/agents/task-context.md": "7d93bdd9a4d2d8b3ea059bbf508afee7e46c9baab11863deed575fdb0508ead8",
+    "docs/agents/work-usage-launch.md": "cc01e8cf2cfd5f63871624f45f5f104fab39772c0aa8102da624d32b72b22324",
+    "docs/agents/work-usage.md": "b4ef286b17765f98a460d26b70b0006f10fbc6bbc1943582256f0c1a6fda390c",
+    "docs/backlog/closure.md": "e8d08c5af110b1e1af60e77cb8a2beadf9c9f6b209f1c307a2837f11ccafab17",
+    "docs/backlog/documentation.md": "716d19afe31d6dfd211ec82366fb28dc8396ca816c2dfa85ccfa3e754ee6f01a",
+    "docs/backlog/estimates.md": "7e3f1b3901a8ab0cb8d05516adcb7f0a3740ef68518cc7c850cc07f0d85bc447",
+    "docs/backlog/evaluations.md": "9cfe8bf917f3b4d9938e15f1e0c7b70dba64c1499db7223ba1f09a8ce259c9bd",
+    "docs/backlog/feature-plans.md": "6fe57665ffe81eb9092e1ad49de2f1ee3447a9b30cb3f22dcc7adce7e134ea86",
+    "docs/backlog/human-action.md": "b3089d13e8dd3eba8fefac510914c446b625fb11f01569a6bd9cef73efee7ee0",
+    "docs/backlog/ledger-header.md": "d666c29b30d150155c6aee08a1bcbd48cb66c79c84617f79c41e1ff872a63245",
+    "docs/backlog/ordering.md": "84d30f6d8736642498aeee40240f903f01ab20b53584a54f415e79a11de043bc",
+    "docs/backlog/outcomes.md": "e944ddf2827c782f0869c170b1d382a1be8190052d95f06614d58a5fcbcbb486",
+    "docs/backlog/ownership.md": "35c84aee4305cb275138858e61a20de1ece867c77eeecc3370f144d857cb96b0",
+    "docs/backlog/records-json.md": "897288553141e17a8bb27b36bfad56768cf56841271daeb29807fa486d294ca9",
+    "docs/backlog/records.md": "f51d565053c6d9942ba81ac407cf0148643720221c4ba97108f75413f79b485e",
+    "docs/backlog/review.md": "a8a0b5469729653e293e34851b7bcdb18dfc1934dcc3ccd89aae35a6b6274d0d",
+    "docs/backlog/step-fields.md": "3d5bb6ec3e72483c630e0999b5102980b6aa5335f0005ec7ace10ce2da83c6b6",
+    "docs/backlog/steps.md": "049bb6a73b501c078707c46d32ed1d3cf88763c3ef47256e9a60fcf8db3e0920",
+    "tools/task-claims.mjs": "f8de8736214d3dde24304359fa1b2c9c8a4b05372594646d1107313011d7c649",
+    "tools/usage-launch.mjs": "62dd8384dcbfe80879dacdec493502da99069f02483d77126d7e9a2cb654e413",
+    "tools/work-items.mjs": "271796314a94c5eb0b36427afd0895f9420f79c0235da5b34a3d74f371534718",
+    "tools/work-usage.mjs": "3cb04570eec832b4e0eded6340c58e5a9b6cd07f475e9c3f6fc794a36ee0ab19"
+  },
+  "measurements": {
+    "samples": 0,
+    "latestAt": null,
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".github/workflows/ci.yml",
+      "evidence": "SketchDeck Studio uses the public template repository ID to resolve the clone URL. The convention checker and skills reference now use project-specific documentation. npm run check:conventions passed for all 31 files. No changes to ownership, privacy or safety requirements."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-012",
+      "evidence": "The pinned Bricks archive remains at 0.38.0 without ui-roles.json. F-012-T02 still tracks the missing role map."
+    }
+  ]
+}
