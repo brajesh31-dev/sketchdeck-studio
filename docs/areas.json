@@ -1,0 +1,20 @@
+{
+  "areas": [
+    {
+      "id": "mocks-and-mcp",
+      "title": "Mocks, specs and MCP tools"
+    },
+    {
+      "id": "app",
+      "title": "SketchDeck Studio app: drawing board and prompts"
+    },
+    {
+      "id": "bricks-adoption",
+      "title": "Bricks in SketchDeck Studio: parts from drawings"
+    },
+    {
+      "id": "maintenance",
+      "title": "Audits, tests, settings and harness"
+    }
+  ]
+}

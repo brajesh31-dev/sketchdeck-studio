@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/sketchdeck-studio-mcp",
+  "version": "0.0.0",
+  "description": "SketchDeck Studio's MCP server: agents list, read and edit page specs through validated operations",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "homepage": "https://brajesh31-dev.github.io/sketchdeck-studio/",
+  "repository": "https://github.com/brajesh31-dev/sketchdeck-studio",
+
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

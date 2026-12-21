@@ -1,0 +1,6 @@
+/* Bricks' tokens, themes and foundations come first (angular.json); SketchDeck Studio adds no colour of its own. */
+body {
+  margin: 0;
+  background: var(--bx-surface);
+  color: var(--bx-text);
+}

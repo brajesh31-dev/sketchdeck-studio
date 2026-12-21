@@ -1,0 +1,462 @@
+# <a id="top"></a>🗿 SketchDeck Studio backlog
+
+Current work ledger, reviewed 21 December 2026 against main `ac5e959`. Closing sweep #48, records only: #45 and #47 merged on green CI; F-020 closed, F-004-T01 closed, F-008-T01 kept; scheduled Maintenance runs read.
+Generated from [record sources](work/records) and [steps](work/tasks) by `npm run work:build`: edit those, not this file. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reconciliation log](archive/reconciliation-2026.md) · [Reading the records](#how-to-use-this-file).
+
+<!-- totals:start -->
+**Remaining effort:** 27.75 h across 22 open steps of 6 features and 3 other records. Generated from the task files.
+<!-- totals:end -->
+
+## Work items
+
+Bugs (B-) and features (F-) in one list, in work-queue order. Steps: `effort` = remaining agent time (🟢 up to 1 h · 🟡 4 h · 🔴 8 h · 🟣 more); `h` = agent hours, owner time apart; a step status is not the record's acceptance.
+
+### <a id="b-002"></a>[🐞 B-002](#top)
+
+**boardToSpec turns text labels and project cards into proposed Bricks parts**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-080-T01` | — | 🤖 | — | — |
+
+💻 **→** Next: B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A1). SketchDeck Studio's boards are on Bricks' board surface version 2 since F-002-T05, which adds free text labels (kind text) and project cards (kind project); boardToSpec (projects/clay/src/spec/from-board.ts) leaves out only sticky notes, so every text label and project card is scored as a drawn box: one with no part word in its label becomes a proposed part (bx-<label>) and a Bricks record proposal for the owner, although F-003-T01's acceptance covers boxes and groups only. Bricks 0.35.0 adds ellipse and line items, which would go the same way once SketchDeck Studio moves to it (F-002-T08) |
+| **Reproduce** | A valid board with { kind: 'text', label: 'Settings' } and { kind: 'project', label: 'Relay' }: boardToSpec returns parts bx-settings and bx-relay, both proposed, and two Bricks proposals (probe run on 23232090) |
+| **Check** | boardToSpec writes no proposed part and no Bricks proposal for a text label or a project card (each kind gets a stated treatment: left out, or mapped to a named Bricks part); a test with invented version 2 boards covers each item kind |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-002-t01"></a>B-002-T01 — Treat version 2 board item kinds in boardToSpec, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/brajesh31-dev/sketchdeck-studio/pull/53) implemented |
+| 🟢 Small | <a id="b-002-t03"></a>B-002-T03 — Test ellipse and line items in boardToSpec as the owner decided, test first | — | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #59](https://github.com/brajesh31-dev/sketchdeck-studio/pull/59) ready; [PR #61](https://github.com/brajesh31-dev/sketchdeck-studio/pull/61) implemented |
+| 🟢 Small | <a id="b-002-t05"></a>B-002-T05 — Test an ellipse inside a group in boardToSpec, test first | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | — | mocks-and-mcp | 🤖 | [PR #62](https://github.com/brajesh31-dev/sketchdeck-studio/pull/62) recorded and ready; [PR #63](https://github.com/brajesh31-dev/sketchdeck-studio/pull/63) implemented |
+| 🟢 Small | <a id="b-002-t04"></a>B-002-T04 — Test the image item kind in boardToSpec once Bricks has it | — | 0 h | 0.5 h | Planned | `bricks:F-080-T01` | — | mocks-and-mcp | ⏳ 🤖 | [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up) |
+| 🟢 Small | **Total** | 0.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h | 1 of 5 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-002-t02"></a>B-002-T02 — 🧑 Owner: are a drawn ellipse and a line parts, or left out of the spec? | — | 0 h | Completed | [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #59](https://github.com/brajesh31-dev/sketchdeck-studio/pull/59) closed: owner answer recorded |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-002.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-002-T01: [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #53](https://github.com/brajesh31-dev/sketchdeck-studio/pull/53) implemented · B-002-T02: [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #59](https://github.com/brajesh31-dev/sketchdeck-studio/pull/59) closed: owner answer recorded · B-002-T03: [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #59](https://github.com/brajesh31-dev/sketchdeck-studio/pull/59) ready; [PR #61](https://github.com/brajesh31-dev/sketchdeck-studio/pull/61) implemented · B-002-T04: [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up) · B-002-T05: [PR #62](https://github.com/brajesh31-dev/sketchdeck-studio/pull/62) recorded and ready; [PR #63](https://github.com/brajesh31-dev/sketchdeck-studio/pull/63) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### <a id="f-012"></a>[✨ F-012](#top)
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-062-T01` | — | ⏳ | — | — |
+
+💻 **→** Next: F-012-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json (Planned).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-012-t02"></a>F-012-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | `bricks:F-062-T01` | — | bricks-adoption | [PR #21](https://github.com/brajesh31-dev/sketchdeck-studio/pull/21) Harness v14.1.0 reconcile; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-012-t01"></a>F-012-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | Completed | [PR #21](https://github.com/brajesh31-dev/sketchdeck-studio/pull/21) Harness v14.1.0 reconcile; [PR #23](https://github.com/brajesh31-dev/sketchdeck-studio/pull/23) closing sweep 2026-12-14 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-012.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-012-T01: [PR #21](https://github.com/brajesh31-dev/sketchdeck-studio/pull/21) Harness v14.1.0 reconcile; [PR #23](https://github.com/brajesh31-dev/sketchdeck-studio/pull/23) closing sweep 2026-12-14 · F-012-T02: [PR #21](https://github.com/brajesh31-dev/sketchdeck-studio/pull/21) Harness v14.1.0 reconcile; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### <a id="f-006"></a>[✨ F-006](#top)
+
+**Trace view: page spec and mock for a run's steps as a tree and a waterfall**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | `nerv:F-211-T01` | — | ⏳ | — | — |
+
+💻 **→** Next: F-006-T01 — Draft the trace view in SketchDeck Studio: page spec and mock, with the Bricks parts it maps to (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-12 in chat, after reading Agno AgentOS (docs.agno.com/agent-os): "Their trace view ... the trace view, a draft before? ... using SketchDeck Studio?". NERV will show each coding job and Misato turn as a trace (nerv:F-211), drawn by a new 🧱 Bricks part (bricks:F-050); the owner wants the view drafted in SketchDeck Studio first |
+| **Reproduce** | No page spec or mock exists for the trace view |
+| **Check** | A page spec under examples/pages (validatePageSpec passes) and a mock at 1440 and 390 px: nested steps (planner, tools, model calls, child processes) on a time axis, model, tokens in and out, duration, the slowest step marked, a step's detail; which Bricks parts exist and the one to propose (bx-trace); invented data; the owner reviews the mock before Bricks builds |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-006-t01"></a>F-006-T01 — Draft the trace view in SketchDeck Studio: page spec and mock, with the Bricks parts it maps to | 2 h | 0 h | 2 h | Planned | `nerv:F-211-T01` | — | mocks-and-mcp | [PR #7](https://github.com/brajesh31-dev/sketchdeck-studio/pull/7) recorded; [PR #8](https://github.com/brajesh31-dev/sketchdeck-studio/pull/8) NERV input |
+| 🟡 Medium | **Total** | 2 h | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-006.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-006-T01: [PR #7](https://github.com/brajesh31-dev/sketchdeck-studio/pull/7) recorded; [PR #8](https://github.com/brajesh31-dev/sketchdeck-studio/pull/8) NERV input. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### <a id="b-003"></a>[🐞 B-003](#top)
+
+**clay:compare loses the live screenshot and then always fails after one failed run**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A2). captureCompare (projects/clay-app/cli/capture.ts) renames each after-<width>.png to before-<width>.png before it starts the server and the browser, and writes compare.json only at the end. When a run fails in between (port in use, browser launch, the built page unreachable), the last live screenshot is already renamed and compare.json still names after-<width>.png, so every later run with the same --url throws ENOENT on that rename until the folder is cleared by hand |
+| **Reproduce** | Folder with compare.json for url U and after-1440.png; captureCompare with U while port 4399 is taken: EADDRINUSE, after-1440.png gone, compare.json still names it; captureCompare again on a free port: ENOENT rename after-1440.png -> before-1440.png (probe run on 23232090) |
+| **Check** | A failed run leaves the compare folder as it was (or a later run recovers); a test for a run that fails after the rotation and a following run that succeeds |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-003-t01"></a>B-003-T01 — Rotate the screenshots only after a successful capture, starting with a failing test | — | 0 h | 0 h | Implemented; verification pending | mocks-and-mcp | [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/brajesh31-dev/sketchdeck-studio/pull/54) implemented |
+| 🟢 Small | <a id="b-003-t02"></a>B-003-T02 — Clean up when the compare capture fails mid-run or while renaming, failing test first | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | mocks-and-mcp | [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #58](https://github.com/brajesh31-dev/sketchdeck-studio/pull/58) implemented |
+| 🟢 Small | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h | 0 of 2 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-003.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-003-T01: [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #54](https://github.com/brajesh31-dev/sketchdeck-studio/pull/54) implemented · B-003-T02: [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #58](https://github.com/brajesh31-dev/sketchdeck-studio/pull/58) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### <a id="b-004"></a>[🐞 B-004](#top)
+
+**css-what moderate advisories in the Angular build chain**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-004-T01 — Update the lockfile so css-what is fixed and run the build and tests (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Found by the 2026-12-20 full audit (docs/audits/2026-12-20-full.md, finding A6). npm audit reports css-what 8.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, moderate), pulled in by @angular/build 22.3.0 through beasties; dev and build only, nothing in production dependencies (npm run deps:audit passes), and a fix is available through npm audit fix. Dependabot here updates GitHub Actions only, so npm advisories are not raised as PRs |
+| **Reproduce** | npm audit on 23232090: 1 moderate severity vulnerability (css-what) |
+| **Check** | npm audit reports no css-what advisory; npm ci, build, build:app and the tests pass on the updated lockfile |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-004-t01"></a>B-004-T01 — Update the lockfile so css-what is fixed and run the build and tests | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #52](https://github.com/brajesh31-dev/sketchdeck-studio/pull/52) implemented; No test: lockfile-only fix, no code to test; check: npm audit clean after #52, CI deps:audit (ci.yml:37) |
+| 🟢 Small | <a id="b-004-t02"></a>B-004-T02 — Write the no-test reason for the css-what lockfile fix in the record | — | 0 h | 0 h | Implemented; verification pending | maintenance | [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #57](https://github.com/brajesh31-dev/sketchdeck-studio/pull/57) implemented |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 0 of 2 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-004.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-004-T01: [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #52](https://github.com/brajesh31-dev/sketchdeck-studio/pull/52) implemented; No test: lockfile-only fix, no code to test; check: npm audit clean after #52, CI deps:audit (ci.yml:37) · B-004-T02: [PR #56](https://github.com/brajesh31-dev/sketchdeck-studio/pull/56) recorded (review follow-up); [PR #57](https://github.com/brajesh31-dev/sketchdeck-studio/pull/57) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-20 |
+| Verification | Pending |
+| Reviewed | 2026-12-20 |
+
+</details>
+
+---
+
+### <a id="f-003"></a>[✨ F-003](#top)
+
+**From drawing to Bricks: drawn boxes become the nearest Bricks parts, and a photo of a paper sketch becomes a board or a spec**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-10 in chat: a mock drawn on the board, or sketched on paper and photographed, should become Bricks parts; when no part fits, SketchDeck Studio proposes a new Bricks part. |
+| **Reproduce** | A drawn box stays a box; a paper sketch cannot be brought into SketchDeck Studio. |
+| **Check** | A drawn box or group becomes the nearest Bricks part, or SketchDeck Studio writes a 🧱 Bricks record proposal when none fits; a photo of a paper sketch becomes a board or a spec through a vision model, evaluated first. The owner's photo stays private and never enters Git; tests use invented sketches. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-003-t02"></a>F-003-T02 — A photo of a paper sketch becomes a board or a spec through a vision model, evaluated first | 4 h | 0 h | 0 h | Implemented; verification pending | — | [F-003-T03](#f-003-t03) | bricks-adoption | [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded; [PR #50](https://github.com/brajesh31-dev/sketchdeck-studio/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/brajesh31-dev/sketchdeck-studio/pull/62) set ready after triage; [PR #64](https://github.com/brajesh31-dev/sketchdeck-studio/pull/64) implemented |
+| 🟢 Small | <a id="f-003-t03"></a>F-003-T03 — Read a hand-drawn row as one row in boardToSpec, test first | — | 0 h | 0.5 h | Planned | [F-003-T02](#f-003-t02) | — | mocks-and-mcp | [PR #64](https://github.com/brajesh31-dev/sketchdeck-studio/pull/64) recorded (follow-up) |
+| 🟢 Small | **Total** | 8 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 0.5 h | 1 of 3 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-003-t01"></a>F-003-T01 — A drawn box or group becomes the nearest Bricks part, or a Bricks record proposal when none fits | 4 h | 0 h | Completed | [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-003.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-003-T01: [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded · F-003-T02: [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded; [PR #50](https://github.com/brajesh31-dev/sketchdeck-studio/pull/50) owner approval recorded 2026-12-21; [PR #62](https://github.com/brajesh31-dev/sketchdeck-studio/pull/62) set ready after triage; [PR #64](https://github.com/brajesh31-dev/sketchdeck-studio/pull/64) implemented · F-003-T03: [PR #64](https://github.com/brajesh31-dev/sketchdeck-studio/pull/64) recorded (follow-up). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="f-008"></a>[✨ F-008](#top)
+
+**Draft 🏗️ Blueprints' blueprint page in SketchDeck Studio, in Bricks' Blueprint theme**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | `bricks:F-053-T02` | — | 🤖 | — | — |
+
+💻 **→** Next: F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-13 ~21:45 in chat: 'use clay to draft blueprints?' and 'blueprint style like paper, report, typewriter, technical drawings'. 🏗️ Blueprints:F-004-T01 builds the blueprint page with no mock to agree on first; SketchDeck Studio has no draft of it. |
+| **Reproduce** | Look for a brief, page spec or mock of the blueprint page in SketchDeck Studio's examples or in 🏗️ Blueprints' docs/design/: none |
+| **Check** | A brief (F-007-T01) and a page spec for the blueprint page (BOM rows, Markdown notes, drop zone and preview slot, the board slot of F-002-T04), with invented data, rendered by F-001-T05 in 🧱 Bricks' Blueprint theme (bricks:F-053) light and dark at 1440 and 390 px; saved in 🏗️ Blueprints' repository under docs/design/F-004/ (never in SketchDeck Studio's); the owner approves it before 🏗️ Blueprints:F-004-T01 is built and compares the built page with it (F-001-T04) |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-008-t01"></a>F-008-T01 — Brief, page spec and mock of the blueprint page, saved in 🏗️ Blueprints' docs/design/F-004/ | 2 h | 0 h | 2 h | Implemented; verification pending | `bricks:F-053-T02` | [F-008-T03](#f-008-t03) | — | [PR #10](https://github.com/brajesh31-dev/sketchdeck-studio/pull/10) recorded; [PR #39](https://github.com/brajesh31-dev/sketchdeck-studio/pull/39) implemented; [PR #48](https://github.com/brajesh31-dev/sketchdeck-studio/pull/48) closing sweep 2026-12-21 |
+| 🟢 Small | <a id="f-008-t03"></a>F-008-T03 — The blueprint page mock in 🧱 Bricks' Blueprint theme, light and dark, at 1440 and 390 px | — | 0 h | 0.5 h | Planned | [F-008-T01](#f-008-t01), `bricks:F-053-T02` | — | mocks-and-mcp | — |
+| 🟡 Medium | **Total** | 2.25 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h | 1 of 3 completed | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-008-t02"></a>F-008-T02 — 🧑 Owner: approve the blueprint page mock (light and dark, 1440 and 390 px) | 0.25 h | 0 h | Completed | [PR #10](https://github.com/brajesh31-dev/sketchdeck-studio/pull/10) recorded; [PR #39](https://github.com/brajesh31-dev/sketchdeck-studio/pull/39) closed: owner approval recorded |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-008.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-008-T01: [PR #10](https://github.com/brajesh31-dev/sketchdeck-studio/pull/10) recorded; [PR #39](https://github.com/brajesh31-dev/sketchdeck-studio/pull/39) implemented; [PR #48](https://github.com/brajesh31-dev/sketchdeck-studio/pull/48) closing sweep 2026-12-21 · F-008-T02: [PR #10](https://github.com/brajesh31-dev/sketchdeck-studio/pull/10) recorded; [PR #39](https://github.com/brajesh31-dev/sketchdeck-studio/pull/39) closed: owner approval recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-004"></a>[✨ F-004](#top)
+
+**Prompts in SketchDeck Studio: one for Misato (NERV's assistant) and one for Claude (a coding agent), each changing the mock with the owner's approval**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-004-T02 — The Misato prompt edits the mock through the MCP operations (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-10 in chat: like NERV's code page, SketchDeck Studio has two prompts: one for Misato, NERV's assistant, through NERV, and one for Claude, a coding agent run. |
+| **Reproduce** | There is no prompt in SketchDeck Studio yet. |
+| **Check** | Two prompts designed and written down (who each reaches, what each may change, how the owner approves); the Misato prompt edits the mock through the MCP operations; the Claude prompt runs a coding agent on the mock spec and shows the diff to approve. Tests committed with each step. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-004-t02"></a>F-004-T02 — The Misato prompt edits the mock through the MCP operations | 4 h | 0 h | 4 h | Planned | app | [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded |
+| 🟡 Medium | <a id="f-004-t03"></a>F-004-T03 — The Claude prompt runs a coding agent on the mock spec and shows the diff to approve | 4 h | 0 h | 4 h | Planned | app | — |
+| 🔴 Large | **Total** | 10 h | 0 h (0 of 3 steps recorded) | 8 h | 1 of 3 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-004-t01"></a>F-004-T01 — Design two prompts like NERV's code page: Misato through NERV and Claude as a coding agent run | 2 h | 0 h | Completed | [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #48](https://github.com/brajesh31-dev/sketchdeck-studio/pull/48) closing sweep 2026-12-21 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-004.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-004-T01: [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #48](https://github.com/brajesh31-dev/sketchdeck-studio/pull/48) closing sweep 2026-12-21 · F-004-T02: [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="f-002"></a>[✨ F-002](#top)
+
+**Drawing board: boxes, notes, arrows, groups, images and Bricks parts on Bricks' board surface, saved as files**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 13.5 h | `bricks:F-082-T01`, `bricks:F-080-T01` | — | 🤖 | — | — |
+
+💻 **→** Next: F-002-T08 — Move SketchDeck Studio to @brajesh31-dev/bricks 0.38.0 (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-10 in chat: mocks start as drawings. SketchDeck Studio needs a board where the owner and agents draw boxes, notes, arrows, groups and images, place Bricks parts, and draw freehand. This moves 𖣂 NERV:F-175-T01 here, one version. |
+| **Reproduce** | There is no board in this repository yet; NERV:F-175-T01 planned it inside NERV. |
+| **Check** | A board on Bricks' board surface with boxes, notes, arrows, groups and images saved as files in Git; a palette of Bricks parts dragged on, moved and resized; freehand drawing where a rough rectangle snaps to a box. Tests committed with each step; axe clean. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-002-t08"></a>F-002-T08 — Move SketchDeck Studio to @brajesh31-dev/bricks 0.38.0 | — | 0 h | 0 h | Implemented; verification pending | — | [F-002-T02](#f-002-t02), [F-002-T06](#f-002-t06) | bricks-adoption | [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/brajesh31-dev/sketchdeck-studio/pull/51) implemented |
+| 🔴 Large | <a id="f-002-t02"></a>F-002-T02 — A palette of Bricks parts: drag onto the board, move and resize | 5 h | 0 h | 5 h | Planned | [F-002-T08](#f-002-t08) | — | app | [PR #13](https://github.com/brajesh31-dev/sketchdeck-studio/pull/13) recorded; [PR #15](https://github.com/brajesh31-dev/sketchdeck-studio/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) externalMet (repo lane triage 2026-12-21) |
+| 🟡 Medium | <a id="f-002-t03"></a>F-002-T03 — Freehand drawing: a rough rectangle snaps to a box | 3 h | 0 h | 3 h | Planned | `bricks:F-082-T01` | — | app | [PR #35](https://github.com/brajesh31-dev/sketchdeck-studio/pull/35) skipped |
+| 🟡 Medium | <a id="f-002-t06"></a>F-002-T06 — Tool palette wired to the board: select, line, arrow, rectangle, ellipse, text, lasso, pan and zoom | 2.5 h | 0 h | 2.5 h | Planned | [F-002-T08](#f-002-t08) | — | app | [PR #13](https://github.com/brajesh31-dev/sketchdeck-studio/pull/13) recorded; [PR #15](https://github.com/brajesh31-dev/sketchdeck-studio/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) externalMet (repo lane triage 2026-12-21) |
+| 🟡 Medium | <a id="f-002-t07"></a>F-002-T07 — Images on the board, once Bricks' board surface has an image item | — | 0 h | 1.5 h | Planned | `bricks:F-080-T01` | [F-002-T04](#f-002-t04) | app | [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #34](https://github.com/brajesh31-dev/sketchdeck-studio/pull/34) Queue CL2 skip recorded |
+| 🟡 Medium | <a id="f-002-t04"></a>F-002-T04 — A board attached to a blueprint, saved in the blueprint's private folder | 1.5 h | 0 h | 1.5 h | Planned | [F-002-T07](#f-002-t07) | — | app | [PR #3](https://github.com/brajesh31-dev/sketchdeck-studio/pull/3) planned; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded |
+| 🟣 Very large | **Total** | 18 h (6 of 8 steps) | 0 h (0 of 8 steps recorded) | 13.5 h | 2 of 8 completed | | | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-002-t01"></a>F-002-T01 — Board on Bricks' board surface: boxes, notes, arrows, groups and images, saved as files | 4 h | 0 h | Completed | [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded |
+| — | <a id="f-002-t05"></a>F-002-T05 — Ecosystem schema board: project cards from the solution list | 2 h | 0 h | Completed | [PR #11](https://github.com/brajesh31-dev/sketchdeck-studio/pull/11) recorded; [PR #37](https://github.com/brajesh31-dev/sketchdeck-studio/pull/37) recorded; [PR #38](https://github.com/brajesh31-dev/sketchdeck-studio/pull/38) recorded |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-002.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-002-T01: [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded · F-002-T02: [PR #13](https://github.com/brajesh31-dev/sketchdeck-studio/pull/13) recorded; [PR #15](https://github.com/brajesh31-dev/sketchdeck-studio/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T03: [PR #35](https://github.com/brajesh31-dev/sketchdeck-studio/pull/35) skipped · F-002-T04: [PR #3](https://github.com/brajesh31-dev/sketchdeck-studio/pull/3) planned; [PR #26](https://github.com/brajesh31-dev/sketchdeck-studio/pull/26) recorded · F-002-T05: [PR #11](https://github.com/brajesh31-dev/sketchdeck-studio/pull/11) recorded; [PR #37](https://github.com/brajesh31-dev/sketchdeck-studio/pull/37) recorded; [PR #38](https://github.com/brajesh31-dev/sketchdeck-studio/pull/38) recorded · F-002-T06: [PR #13](https://github.com/brajesh31-dev/sketchdeck-studio/pull/13) recorded; [PR #15](https://github.com/brajesh31-dev/sketchdeck-studio/pull/15) Bricks ref F-055 to F-056; [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) externalMet (repo lane triage 2026-12-21) · F-002-T07: [PR #25](https://github.com/brajesh31-dev/sketchdeck-studio/pull/25) recorded; [PR #34](https://github.com/brajesh31-dev/sketchdeck-studio/pull/34) Queue CL2 skip recorded · F-002-T08: [PR #47](https://github.com/brajesh31-dev/sketchdeck-studio/pull/47) recorded (full audit 2026-12-20); [PR #49](https://github.com/brajesh31-dev/sketchdeck-studio/pull/49) ready (repo lane triage 2026-12-21); [PR #51](https://github.com/brajesh31-dev/sketchdeck-studio/pull/51) implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+## Other changes
+
+None yet.
+
+## How to use this file
+
+| Status | Requirements | Next statuses and conditions | Priority cue |
+|---|---|---|---|
+| **🔴 Open** | Reproducible bug or agreed capability; scope and next action recorded. | - **Investigate** if cause/scope is uncertain<br>- **Implemented** when code is complete<br>- **Blocked** if a named dependency prevents progress<br>- **Closed** if cancelled/superseded, with reason. | Coloured |
+| **🟠 Investigate** | Report and unanswered question recorded; next diagnostic identified. | - **Open** when scope/cause is established<br>- **Implemented** when fixed<br>- **Blocked** if evidence/dependency is unavailable<br>- **Closed** if duplicate/not reproducible after documented investigation, with reason. | Coloured |
+| **🟡 Implemented** | Code exists; required verification remains pending. | - **Verified** when all acceptance checks pass (automated ones: the merged PR's green CI run)<br>- Open or Investigate if a check fails<br>- **Blocked** if a required check cannot proceed. | Coloured |
+| **🟢 Verified** | All acceptance checks passed; date, method and evidence recorded, including human/device checks when required. | - **Closed** when no action remains and resolution is recorded<br>- **Open** or **Investigate** if new evidence invalidates verification. Do not leave completed items here indefinitely. | Coloured |
+| **🟣 Blocked** | Specific blocker, affected work/check and resume condition recorded. | - Return to **Open**, **Investigate** or **Implemented** when unblocked<br>- **Verified** only after all checks pass<br>- **Closed** if cancelled/superseded, with reason. | Grey ◻️ |
+| **🔵 Closed** | Resolution recorded and item archived. | - **Open** or **Investigate** if reopened by new evidence<br>Retain ID, original Opened date and historical closure record. | Grey ◻️ |
+
+Follow [Backlog rules](BACKLOG-RULES.md) for updating records, reconciling PR/CI evidence, stale-state review, closure/archiving, human dependencies and table validation. Preserve stable IDs and existing user edits.
+
+Each item shows its ID and title, a summary table (status with its colour, priority, effort size; with source-owned records also remaining time, Depends on, Unlocks and Procedures and Decisions, 🧑 where the record or one of its ready steps waits on that kind of human action, ⏳ before the face while that owner step still waits on earlier steps (B-156); an answered decision that outlives its record gets a page in [docs/decisions/](decisions/README.md)), the human or next action, and Issue / Reproduce / Check. Expand the closed details for next actions, estimate rationale, PR history, dates and verification. Effort, from the remaining agent hours (owner time apart): 🟢 Small ≤1 h · 🟡 Medium ≤4 h · 🔴 Large ≤8 h · 🟣 Very large more; work still estimated in days: 🟢 Small ≤1 day · 🟡 Medium 2–3 days · 🔴 Large ≥4 days. Status and verification evidence describe progress; effort is an estimate of work still required. A `---` line ends every item.
