@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/sketchdeck-studio",
+  "version": "0.0.0",
+  "description": "SketchDeck Studio: mocks and boards before building pages, composed from Bricks parts",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "homepage": "https://brajesh31-dev.github.io/sketchdeck-studio/",
+
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/sketchdeck-studio"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@brajesh31-dev/bricks": "^0.38.0"
+  },
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}
